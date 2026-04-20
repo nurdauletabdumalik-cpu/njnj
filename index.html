@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Mentor | Full JS Design</title>
+  </head>
+
+  <body>
+    <div class="bg-shape"></div>
+
+    <div class="container">
+      <div class="phone">
+        <div class="notch"></div>
+
+        <div class="header">
+          <span style="margin-left: 10px; cursor: pointer">&lt;</span>
+          <img src="./images/avatar.jpg" class="image" />
+          <div class="header1">
+            <h4>Samuel Green</h4>
+            <span>Available to Walk</span>
+          </div>
+        </div>
+
+        <div class="mg">
+          <div class="msg left-msg">
+            That sounds great. I’d be happy with that.
+          </div>
+          <div class="msg left-msg">
+            Could you send over some pictures of your dog, please?
+          </div>
+
+          <div class="dg">
+            <img src="./images/dog-image-1.jpg" />
+            <img src="./images/dog-image-2.jpg" />
+            <img src="./images/dog-image-3.jpg" />
+          </div>
+
+          <div class="msg right-msg">
+            Here are a few pictures. She’s a happy girl!
+          </div>
+          <div class="msg right-msg" style="width: fit-content">
+            Can you make it?
+          </div>
+
+          <div class="msg left-msg">
+            She looks so happy! The time we discussed works. How long shall I
+            take her out for?
+          </div>
+
+          <div class="walk-btn">
+            <div class="circle"></div>
+            <span>30 minute walk</span>
+            <b>$29</b>
+          </div>
+
+          <div class="walk-btn">
+            <div class="circle"></div>
+            <span>1 hour walk</span>
+            <b>$49</b>
+          </div>
+
+          <div class="input-wrap">
+            <input type="text" placeholder="Type a message…" />
+            <div class="send-btn">&gt;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-side">
+        <h1>Simple booking</h1>
+        <p>
+          Stay in touch with our dog walkers through the chat interface. This
+          makes it easy to discuss arrangements and make bookings. Once the walk
+          has been completed you can rate your walker and book again all through
+          the chat.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const body = document.body;
+      body.style.margin = "0";
+      body.style.backgroundColor = "#f5f3f7";
+      body.style.fontFamily = '"Rubik", sans-serif';
+      body.style.display = "flex";
+      body.style.justifyContent = "center";
+      body.style.alignItems = "center";
+      body.style.minHeight = "100vh";
+      body.style.position = "relative";
+      body.style.overflowX = "hidden";
+
+      const bgShape = document.querySelector(".bg-shape");
+      bgShape.style.position = "absolute";
+      bgShape.style.top = "0";
+      bgShape.style.left = "-80px";
+      bgShape.style.width = "500px";
+      bgShape.style.height = "85%";
+      bgShape.style.background = "linear-gradient(to bottom, #e942ff, #8d39ff)";
+      bgShape.style.borderBottomLeftRadius = "250px";
+      bgShape.style.borderBottomRightRadius = "250px";
+      bgShape.style.zIndex = "-1";
+
+      const container = document.querySelector(".container");
+      container.style.display = "flex";
+      container.style.alignItems = "center";
+      container.style.gap = "120px";
+      container.style.maxWidth = "1000px";
+      container.style.zIndex = "1";
+
+      const phone = document.querySelector(".phone");
+      phone.style.width = "250px";
+      phone.style.height = "500px";
+      phone.style.backgroundColor = "#f5f3f7";
+      phone.style.borderRadius = "30px";
+      phone.style.boxShadow = "0 30px 60px rgba(0,0,0,0.15)";
+      phone.style.border = "10px solid white";
+      phone.style.position = "relative";
+      phone.style.display = "flex";
+      phone.style.flexDirection = "column";
+      phone.style.overflow = "hidden";
+
+      const notch = document.querySelector(".notch");
+      notch.style.position = "absolute";
+      notch.style.top = "0";
+      notch.style.left = "50%";
+      notch.style.transform = "translateX(-50%)";
+      notch.style.width = "55%";
+      notch.style.height = "18px";
+      notch.style.backgroundColor = "white";
+      notch.style.borderRadius = "0 0 15px 15px";
+
+      const header = document.querySelector(".header");
+      header.style.background = "linear-gradient(to right, #883aff, #e152ff)";
+      header.style.padding = "30px 10px 12px 10px";
+      header.style.display = "flex";
+      header.style.alignItems = "center";
+      header.style.gap = "8px";
+      header.style.color = "white";
+
+      const avatar = document.querySelector(".image");
+      avatar.style.width = "24px";
+      avatar.style.height = "24px";
+      avatar.style.borderRadius = "50%";
+      avatar.style.border = "1px solid white";
+
+      const headText = document.querySelector(".header1");
+      headText.querySelector("h4").style.margin = "0";
+      headText.querySelector("h4").style.fontSize = "11px";
+      headText.querySelector("span").style.fontSize = "8px";
+      headText.querySelector("span").style.opacity = "0.6";
+
+      const chat = document.querySelector(".mg");
+      chat.style.padding = "10px";
+      chat.style.display = "flex";
+      chat.style.flexDirection = "column";
+      chat.style.gap = "8px";
+
+      document.querySelectorAll(".msg").forEach((m) => {
+        m.style.fontSize = "8px";
+        m.style.padding = "6px 8px";
+        m.style.borderRadius = "10px";
+        m.style.maxWidth = "75%";
+      });
+
+      document.querySelectorAll(".left-msg").forEach((m) => {
+        m.style.backgroundColor = "#eee5f4";
+        m.style.color = "#9241c8";
+        m.style.borderBottomLeftRadius = "4px";
+      });
+
+      document.querySelectorAll(".right-msg").forEach((m) => {
+        m.style.backgroundColor = "white";
+        m.style.color = "#6e5d7e";
+        m.style.alignSelf = "flex-end";
+        m.style.borderBottomRightRadius = "4px";
+      });
+
+      const dogs = document.querySelector(".dg");
+      dogs.style.display = "flex";
+      dogs.style.justifyContent = "flex-end";
+      dogs.style.gap = "8px";
+      dogs.querySelectorAll("img").forEach((i) => {
+        i.style.width = "40px";
+        i.style.borderRadius = "10px";
+      });
+
+      document.querySelectorAll(".walk-btn").forEach((b) => {
+        b.style.background = "linear-gradient(to right, #e152ff, #883aff)";
+        b.style.color = "white";
+        b.style.padding = "8px 12px";
+        b.style.borderRadius = "10px 10px 10px 4px";
+        b.style.display = "flex";
+        b.style.justifyContent = "space-between";
+        b.style.alignItems = "center";
+        b.style.fontSize = "8px";
+        b.style.width = "75%";
+
+        const c = b.querySelector(".circle");
+        c.style.width = "10px";
+        c.style.height = "10px";
+        c.style.border = "1px solid #e570ff";
+        c.style.borderRadius = "50%";
+      });
+
+      const inputArea = document.querySelector(".input-wrap");
+      inputArea.style.marginTop = "auto";
+      inputArea.style.position = "relative";
+      inputArea.style.paddingTop = "10px";
+
+      const inp = inputArea.querySelector("input");
+      inp.style.width = "100%";
+      inp.style.border = "none";
+      inp.style.padding = "10px 15px";
+      inp.style.borderRadius = "20px";
+      inp.style.fontSize = "9px";
+      inp.style.outline = "none";
+
+      const sBtn = document.querySelector(".send-btn");
+      sBtn.style.position = "absolute";
+      sBtn.style.right = "5px";
+      sBtn.style.top = "14px";
+      sBtn.style.width = "22px";
+      sBtn.style.height = "22px";
+      sBtn.style.backgroundColor = "#3e2753";
+      sBtn.style.color = "white";
+      sBtn.style.borderRadius = "50%";
+      sBtn.style.display = "flex";
+      sBtn.style.justifyContent = "center";
+      sBtn.style.alignItems = "center";
+      sBtn.style.fontSize = "12px";
+
+      const textSide = document.querySelector(".content-side");
+      textSide.style.maxWidth = "450px";
+      textSide.querySelector("h1").style.fontSize = "40px";
+      textSide.querySelector("h1").style.color = "#3e2753";
+      textSide.querySelector("p").style.color = "#a39daa";
+      textSide.querySelector("p").style.lineHeight = "1.7";
+    </script>
+  </body>
+</html>
